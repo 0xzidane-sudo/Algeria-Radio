@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعات الجزائر - منصة البث المباشر</title>
+    
+    <!-- خطوط Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== المتغيرات والألوان ==================== */
+        :root {
+            --primary-color: #2E8B57; /* لون أخضر جزائري */
+            --primary-hover: #277549;
+            --secondary-color: #D22B2B; /* لون أحمر للعلم الجزائري */
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --border-color: #e1e8ed;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* وضع الظلام (Dark Mode) */
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --text-color: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --border-color: #2a2a40;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ==================== التنسيقات العامة ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==================== الرأس (Header) ==================== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1a5c39);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: #fff;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .datetime {
+            text-align: left;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .datetime .time {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+        }
+
+        /* ==================== شريط البحث والتبويبات ==================== */
+        .controls-section {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* ==================== شبكة الإذاعات ==================== */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            width: 100%;
+        }
+
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .station-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .station-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .station-card.playing {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--card-bg), rgba(46, 139, 87, 0.05));
+        }
+
+        .station-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .station-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-color);
+        }
+
+        .station-status {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .station-actions {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-play:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-fav {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            flex: 0 0 45px;
+        }
+
+        .btn-fav:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-fav.active {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* ==================== مشغل الصوت الثابت ==================== */
+        .audio-player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            border-top: 2px solid var(--border-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .audio-player-bar.visible {
+            transform: translateY(0);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 200px;
+        }
+
+        .player-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .player-details h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .player-details p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .player-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+
+        .player-btn:hover {
+            background-color: rgba(0,0,0,0.05);
+            color: var(--primary-color);
+        }
+
+        .player-btn.main-play {
+            background-color: var(--primary-color);
+            color: white;
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem;
+        }
+
+        .player-btn.main-play:hover {
+            background-color: var(--primary-hover);
+            color: white;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 150px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .error-message {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* ==================== التجاوب مع الشاشات ==================== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .datetime {
+                text-align: right;
+            }
+
+            .controls-section {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .audio-player-bar {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .player-info {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .player-controls {
+                width: 100%;
+            }
+
+            .volume-control {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ==================== رسائل الحالة ==================== */
+        .no-stations {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>
+                    <i class="fas fa-broadcast-tower"></i>
+                    إذاعات الجزائر
+                </h1>
+            </div>
+            <div class="header-controls">
+                <div class="datetime">
+                    <div class="time" id="currentTime">00:00</div>
+                    <div class="date" id="currentDate">--/--/----</div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- أدوات التحكم -->
+    <div class="controls-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن إذاعة...">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="all">الكل</button>
+            <button class="tab-btn" data-tab="favorites">المفضلة</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <div class="stations-grid" id="stationsGrid">
+            <!-- سيتم توليد البطاقات هنا بواسطة JavaScript -->
+        </div>
+    </main>
+
+    <!-- رسالة الخطأ -->
+    <div class="error-message" id="errorMessage">
+        <i class="fas fa-exclamation-triangle"></i>
+        المحطة غير متاحة حالياً
+    </div>
+
+    <!-- شريط المشغل -->
+    <div class="audio-player-bar" id="audioPlayerBar">
+        <div class="player-info">
+            <div class="player-logo" id="playerLogo">أ</div>
+            <div class="player-details">
+                <h3 id="playerStationName">اسم الإذاعة</h3>
+                <p><span class="live-indicator"></span>بث مباشر</p>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button class="player-btn" id="prevBtn" title="السابق">
+                <i class="fas fa-step-forward"></i>
+            </button>
+            <button class="player-btn main-play" id="playPauseBtn" title="تشغيل/إيقاف">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="player-btn" id="nextBtn" title="التالي">
+                <i class="fas fa-step-backward"></i>
+            </button>
+        </div>
+        <div class="volume-control">
+            <i class="fas fa-volume-up" id="volumeIcon"></i>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80">
+        </div>
+    </div>
+
+    <!-- عنصر الصوت المخفي -->
+    <audio id="audioElement" preload="none"></audio>
+
+    <script>
+        // ==================== بيانات الإذاعات ====================
+        // ملاحظة: روابط البث أدناه هي روابط مؤقتة ويجب استبدالها بالروابط الحقيقية
+        // يمكن الحصول على الروابط الحقيقية من الموقع الرسمي: radioalgerie.dz
+        // أو من منصات مثل: tunein.com، radio.net، إلخ.
+        const stationsData = [
+            {
+                id: 1,
+                name: "القناة الأولى",
+                fullName: "الإذاعة الجزائرية – القناة الأولى",
+                streamUrl: "https://radio.dz/live/ch1", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "ق1"
+            },
+            {
+                id: 2,
+                name: "القناة الأمازيغية",
+                fullName: "الإذاعة الجزائرية – القناة الثانية (الأمازيغية)",
+                streamUrl: "https://radio.dz/live/ch2", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "أ"
+            },
+            {
+                id: 3,
+                name: "القناة الفرنسية",
+                fullName: "الإذاعة الجزائرية – القناة الثالثة (الفرنسية)",
+                streamUrl: "https://radio.dz/live/ch3", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "ف"
+            },
+            {
+                id: 4,
+                name: "إذاعة القرآن الكريم",
+                fullName: "إذاعة القرآن الكريم",
+                streamUrl: "https://radio.dz/live/quran", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "قرآن"
+            },
+            {
+                id: 5,
+                name: "إذاعة الثقافة",
+                fullName: "إذاعة الثقافة",
+                streamUrl: "https://radio.dz/live/culture", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "ثق"
+            },
+            {
+                id: 6,
+                name: "جيل إف إم",
+                fullName: "إذاعة جيل إف إم",
+                streamUrl: "https://radio.dz/live/jilfm", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "جيل"
+            },
+            {
+                id: 7,
+                name: "إذاعة البهجة",
+                fullName: "إذاعة البهجة",
+                streamUrl: "https://radio.dz/live/bahja", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "بهج"
+            },
+            {
+                id: 8,
+                name: "قسنطينة",
+                fullName: "الإذاعة الجهوية قسنطينة",
+                streamUrl: "https://radio.dz/live/constantine", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "قس"
+            },
+            {
+                id: 9,
+                name: "وهران",
+                fullName: "الإذاعة الجهوية وهران",
+                streamUrl: "https://radio.dz/live/oran", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "وه"
+            },
+            {
+                id: 10,
+                name: "عنابة",
+                fullName: "الإذاعة الجهوية عنابة",
+                streamUrl: "https://radio.dz/live/annaba", // ⚠️ استبدل هذا الرابط بالرابط الحقيقي
+                logo: "عنا"
+            }
+        ];
+
+        // ==================== إدارة الحالة (State Management) ====================
+        let favorites = JSON.parse(localStorage.getItem('dzRadioFavorites')) || [];
+        let currentTab = 'all';
+        let currentStation = null;
+        let isPlaying = false;
+        let searchTerm = '';
+
+        // ==================== عناصر DOM ====================
+        const stationsGrid = document.getElementById('stationsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const themeToggle = document.getElementById('themeToggle');
+        const audioPlayerBar = document.getElementById('audioPlayerBar');
+        const audioElement = document.getElementById('audioElement');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const playerLogo = document.getElementById('playerLogo');
+        const playerStationName = document.getElementById('playerStationName');
+        const errorMessage = document.getElementById('errorMessage');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const currentTimeEl = document.getElementById('currentTime');
+        const currentDateEl = document.getElementById('currentDate');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // ==================== التهيئة الأولية ====================
+        function init() {
+            loadTheme();
+            updateDateTime();
+            renderStations();
+            setupEventListeners();
+            setInterval(updateDateTime, 1000);
+        }
+
+        // ==================== عرض الإذاعات ====================
+        function renderStations() {
+            let filteredStations = stationsData;
+
+            // تطبيق فلتر البحث
+            if (searchTerm) {
+                filteredStations = filteredStations.filter(station =>
+                    station.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    station.fullName.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            // تطبيق فلتر التبويب
+            if (currentTab === 'favorites') {
+                filteredStations = filteredStations.filter(station =>
+                    favorites.includes(station.id)
+                );
+            }
+
+            // عرض الرسالة عند عدم وجود نتائج
+            if (filteredStations.length === 0) {
+                stationsGrid.innerHTML = `
+                    <div class="no-stations">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>${currentTab === 'favorites' ? 'لا توجد إذاعات في المفضلة' : 'لا توجد نتائج مطابقة للبحث'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // توليد بطاقات الإذاعات
+            stationsGrid.innerHTML = filteredStations.map(station => {
+                const isFav = favorites.includes(station.id);
+                const isCurrent = currentStation && currentStation.id === station.id;
+                
+                return `
+                    <div class="station-card ${isCurrent ? 'playing' : ''}" data-id="${station.id}">
+                        <div class="station-logo">${station.logo}</div>
+                        <div class="station-name">${station.name}</div>
+                        <div class="station-status">${isCurrent && isPlaying ? '<span class="live-indicator"></span>جاري التشغيل' : 'متاح للبث'}</div>
+                        <div class="station-actions">
+                            <button class="btn btn-play" onclick="playStation(${station.id})">
+                                <i class="fas ${isCurrent && isPlaying ? 'fa-pause' : 'fa-play'}"></i>
+                                ${isCurrent && isPlaying ? 'إيقاف' : 'استماع'}
+                            </button>
+                            <button class="btn btn-fav ${isFav ? 'active' : ''}" onclick="toggleFavorite(${station.id})" title="${isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== تشغيل الإذاعة ====================
+        window.playStation = function(id) {
+            const station = stationsData.find(s => s.id === id);
+            if (!station) return;
+
+            // إذا كانت نفس الإذاعة تعمل حالياً
+            if (currentStation && currentStation.id === id) {
+                togglePlayPause();
+                return;
+            }
+
+            // إيقاف أي بث حالي
+            stopCurrentPlayback();
+
+            // تعيين الإذاعة الحالية
+            currentStation = station;
+            
+            // تحديث واجهة المشغل
+            playerLogo.textContent = station.logo;
+            playerStationName.textContent = station.name;
+            audioPlayerBar.classList.add('visible');
+
+            // تحميل وتشغيل البث
+            // ملاحظة: هذا هو المكان الذي يجب فيه استخدام رابط البث الحقيقي
+            // الروابط الحالية هي روابط وهمية وستفشل في التشغيل
+            audioElement.src = station.streamUrl;
+            
+            // محاولة التشغيل
+            audioElement.play().then(() => {
+                isPlaying = true;
+                updatePlayPauseButton();
+                renderStations();
+                hideError();
+            }).catch(error => {
+                console.error('خطأ في تشغيل البث:', error);
+                showError();
+                isPlaying = false;
+                updatePlayPauseButton();
+            });
+        };
+
+        // ==================== إيقاف التشغيل الحالي ====================
+        function stopCurrentPlayback() {
+            audioElement.pause();
+            audioElement.src = '';
+            isPlaying = false;
+        }
+
+        // ==================== تبديل التشغيل/الإيقاف ====================
+        function togglePlayPause() {
+            if (!currentStation) return;
+
+            if (isPlaying) {
+                audioElement.pause();
+                isPlaying = false;
+            } else {
+                audioElement.play().catch(() => showError());
+                isPlaying = true;
+            }
+            updatePlayPauseButton();
+            renderStations();
+        }
+
+        // ==================== تحديث زر التشغيل/الإيقاف ====================
+        function updatePlayPauseButton() {
+            const icon = playPauseBtn.querySelector('i');
+            if (isPlaying) {
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
+                playPauseBtn.title = 'إيقاف';
+            } else {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+                playPauseBtn.title = 'تشغيل';
+            }
+        }
+
+        // ==================== إدارة المفضلة ====================
+        window.toggleFavorite = function(id) {
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('dzRadioFavorites', JSON.stringify(favorites));
+            renderStations();
+        };
+
+        // ==================== البحث ====================
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value.trim();
+            renderStations();
+        });
+
+        // ==================== التبويبات ====================
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTab = btn.dataset.tab;
+                renderStations();
+            });
+        });
+
+        // ==================== التحكم في الصوت ====================
+        volumeSlider.addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            audioElement.volume = volume;
+            updateVolumeIcon(volume);
+        });
+
+        function updateVolumeIcon(volume) {
+            volumeIcon.classList.remove('fa-volume-mute', 'fa-volume-down', 'fa-volume-up');
+            if (volume === 0) {
+                volumeIcon.classList.add('fa-volume-mute');
+            } else if (volume < 0.5) {
+                volumeIcon.classList.add('fa-volume-down');
+            } else {
+                volumeIcon.classList.add('fa-volume-up');
+            }
+        }
+
+        // ==================== أزرار التالي والسابق ====================
+        prevBtn.addEventListener('click', () => {
+            if (!currentStation) return;
+            const currentIndex = stationsData.findIndex(s => s.id === currentStation.id);
+            const prevIndex = (currentIndex - 1 + stationsData.length) % stationsData.length;
+            playStation(stationsData[prevIndex].id);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (!currentStation) return;
+            const currentIndex = stationsData.findIndex(s => s.id === currentStation.id);
+            const nextIndex = (currentIndex + 1) % stationsData.length;
+            playStation(stationsData[nextIndex].id);
+        });
+
+        // ==================== زر التشغيل الرئيسي ====================
+        playPauseBtn.addEventListener('click', togglePlayPause);
+
+        // ==================== معالجة الأخطاء ====================
+        audioElement.addEventListener('error', (e) => {
+            console.error('خطأ في عنصر الصوت:', e);
+            showError();
+        });
+
+        function showError() {
+            errorMessage.style.display = 'block';
+            setTimeout(hideError, 4000);
+        }
+
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        // ==================== الوضع الليلي ====================
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('dzRadioTheme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('dzRadioTheme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('dzRadioTheme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // ==================== التاريخ والوقت ====================
+        function updateDateTime() {
+            const now = new Date();
+            
+            // الوقت
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            currentTimeEl.textContent = `${hours}:${minutes}`;
+            
+            // التاريخ
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            currentDateEl.textContent = `${day}/${month}/${year}`;
+        }
+
+        // ==================== إعداد مستمعي الأحداث ====================
+        function setupEventListeners() {
+            // إغلاق رسالة الخطأ عند النقر عليها
+            errorMessage.addEventListener('click', hideError);
+            
+            // حفظ مستوى الصوت
+            audioElement.addEventListener('volumechange', () => {
+                volumeSlider.value = audioElement.volume * 100;
+                updateVolumeIcon(audioElement.volume);
+            });
+        }
+
+        // ==================== بدء التطبيق ====================
+        init();
+    </script>
+</body>
+</html>
